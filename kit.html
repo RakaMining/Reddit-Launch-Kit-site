@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reddit Launch Kit</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .kit-wrapper {
+        width: min(900px, 100%);
+        margin: 0 auto;
+      }
+
+      .kit-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .kit-card {
+        border-radius: 18px;
+        padding: 22px 24px;
+        background: linear-gradient(135deg, var(--panel), var(--panel-strong));
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+          0 12px 20px rgba(0, 0, 0, 0.25);
+      }
+
+      .kit-card h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .kit-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .kit-card ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .kit-card li {
+        margin: 0 0 6px;
+      }
+
+      .faq-panel summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .faq-panel summary p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .faq-panel summary h2 {
+        margin: 0;
+      }
+
+      .faq-head {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .faq-panel summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-panel summary::after {
+        content: "+";
+        color: var(--accent);
+        font-size: 16px;
+      }
+
+      .faq-panel[open] summary::after {
+        content: "-";
+      }
+
+      .faq-body {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .faq-block h3 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+      }
+
+      .faq-block p {
+        margin: 0 0 6px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .kit-buy {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kit-wrapper">
+      <div class="kit-stack">
+        <div class="note-callout">
+          <h4>Reality check</h4>
+          <p>If you're expecting Product Hunt to solve this, it usually won't. This is the weekly plan instead.</p>
+          <p>Most people get their first replies before they get users. That’s the point.</p>
+        </div>
+
+        <section class="kit-card">
+          <h2>What you get (3 files + Start Here)</h2>
+          <ul>
+            <li>A clear way to pick 3–5 subreddits that won’t remove you</li>
+            <li>3 proven post templates (help, progress, case study)</li>
+            <li>A simple weekly plan: comment → post → follow up</li>
+          </ul>
+          <p>* For builders who built something and don’t know what to do next.</p>
+        </section>
+
+        <section class="kit-card">
+          <h2>Who it's for / not for</h2>
+          <p><strong>For:</strong> you built an app and don't know how to get your first users</p>
+          <p><strong>Not for:</strong> you want a viral hack or a static list of "best subreddits?"</p>
+        </section>
+
+        <section class="kit-card">
+          <h2>Price</h2>
+          <p>One-time purchase: $29. Instant download.</p>
+        </section>
+
+        <details class="kit-card faq-panel">
+          <summary>
+            <div class="faq-head">
+              <h2>FAQ</h2>
+              <p>Refunds. Delivery format. Quick answers.</p>
+            </div>
+          </summary>
+          <div class="faq-body">
+            <div class="faq-block">
+              <h3>Refunds</h3>
+              <p><strong>Q:</strong> Can I get a refund?</p>
+              <p><strong>A:</strong> If the files do not download or are broken, I will refund you. If you changed your mind, no.</p>
+            </div>
+            <div class="faq-block">
+              <h3>Delivery</h3>
+              <p><strong>Q:</strong> How do I get the kit?</p>
+              <p><strong>A:</strong> Instant download after purchase.</p>
+              <p><strong>Q:</strong> What format is it in?</p>
+              <p><strong>A:</strong> 4 files (DOCX). You can edit them in Google Docs / Word.</p>
+            </div>
+            <div class="faq-block">
+              <h3>Using it</h3>
+              <p><strong>Q:</strong> Is this a list of "best subreddits"?</p>
+              <p><strong>A:</strong> No. It is a way to find the right subreddits for your app.</p>
+              <p><strong>Q:</strong> Will this get my post removed for self-promo?</p>
+              <p><strong>A:</strong> The templates are written to be problem-first and text-only by default. You only add links if rules allow it.</p>
+              <p><strong>Q:</strong> What do I do first after I download it?</p>
+              <p><strong>A:</strong> Open 00_Start_Here and follow the steps in order. It’s designed to take one week, not months.</p>
+              <p><strong>Q:</strong> How much time does this take?</p>
+              <p><strong>A:</strong> About 15–30 minutes a day for one week.</p>
+              <p><strong>Q:</strong> Will this get me users?</p>
+              <p><strong>A:</strong> It gives you a weekly plan and posts that do not get removed. Results depend on your product and how consistently you run it.</p>
+              <p><strong>Q:</strong> Do I need karma / an old account?</p>
+              <p><strong>A:</strong> Some subreddits require it. The kit shows how to avoid wasting time on subs you cannot post in.</p>
+              
+              
+            </div>
+          </div>
+        </details>
+
+        <section class="kit-card kit-buy">
+          <h2>Buy</h2>
+          <p>Instant download after purchase.</p>
+          <a class="cta-button" href="https://rauno.lemonsqueezy.com/checkout/buy/bf67734e-1a46-41ff-a966-b22c363c13b8">Buy for $29</a>
+        </section>
+      </div>
+      <footer class="site-footer">
+        <p>Contact: rauno.mailme@gmail.com</p>
+      </footer>
+    </div>
+  </body>
+</html>

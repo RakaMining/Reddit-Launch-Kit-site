@@ -116,6 +116,47 @@
         gap: 14px;
         align-items: flex-start;
       }
+
+      .free-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .free-panel-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .free-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .free-form input[type="email"] {
+        flex: 1 1 240px;
+        min-width: 220px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .free-form input::placeholder {
+        color: rgba(232, 239, 233, 0.6);
+      }
+
+      .free-success {
+        margin: 0;
+        color: var(--accent);
+        font-size: 13px;
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -193,10 +234,48 @@
           <p>Instant download after purchase.</p>
           <a class="cta-button" href="https://rauno.lemonsqueezy.com/checkout/buy/bf67734e-1a46-41ff-a966-b22c363c13b8">Buy for $29</a>
         </section>
+
+        <section class="kit-card free-panel">
+          <div class="free-panel-head">
+            <h2>Free</h2>
+            <p>Get it free by email.</p>
+          </div>
+          <form class="free-form" id="free-form" action="https://assets.mailerlite.com/jsonp/2031182/forms/176317770758095999/subscribe" method="post">
+            <input type="email" name="fields[email]" placeholder="you@email.com" autocomplete="email" required />
+            <input type="hidden" name="ml-submit" value="1" />
+            <input type="hidden" name="anticsrf" value="true" />
+            <button type="submit" class="cta-button">Send me the kit</button>
+          </form>
+          <p class="free-success" id="free-success">Check your email.<br />I just sent you the Reddit Launch Kit.</p>
+        </section>
       </div>
       <footer class="site-footer">
         <p>Contact: rauno.mailme@gmail.com</p>
       </footer>
     </div>
+    <script>
+      const freeForm = document.getElementById("free-form");
+      const freeSuccess = document.getElementById("free-success");
+
+      if (freeForm && freeSuccess) {
+        freeForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const formData = new FormData(freeForm);
+
+          try {
+            await fetch(freeForm.action, {
+              method: "POST",
+              body: formData,
+              mode: "no-cors",
+            });
+          } catch (error) {
+            console.error("MailerLite submit failed", error);
+          }
+
+          freeSuccess.style.display = "block";
+          freeForm.reset();
+        });
+      }
+    </script>
   </body>
 </html>
